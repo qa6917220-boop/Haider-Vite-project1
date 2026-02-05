@@ -1,0 +1,65 @@
+import { useState } from "react"
+import Hader,{Profile} from "./Hader"
+
+function App () {
+  const [count, setCount] = useState(0)
+  if(count > 50){
+  alert(`The Count is Greater then ${range()} < Above : ${count}`);
+  }
+  return (
+    <>
+      <Hader />
+      <div className="card">
+         <h3> Count is limited to Fifty ({range()}) Only</h3>
+        <button onClick={() => setCount((count) => count + 1)}>
+          Click to count : {count}
+        </button>
+      </div>
+      <div><Profile /></div>
+      <h2>Furite Names :</h2>
+      <Furite />
+      <hr />
+      <h2>Cars Names :</h2>
+      <Car />
+    </>
+  )
+}
+// First Component Fruite
+function Furite() {
+  return (
+    <>
+      <ul>
+        <li>Apple</li>
+        <li>Mango</li>
+        <li>Banana</li>
+        <li>Graps</li>
+        <li>Dat</li>
+        <li>Pine Apple</li>
+        <li>Peach</li>
+        <li>Orange</li>
+      </ul>
+    </>
+  )
+}
+// Second Component is Car
+function Car() {
+  return (
+    <>
+      <ul>
+        <li>Dodge</li>
+        <li>Honda</li>
+        <li>Suzuki</li>
+        <li>Alto</li>
+        <li>Bugati</li>
+        <li>Mersdies</li>
+        <li>Supara</li>
+        <li>KN</li>
+      </ul>
+    </>
+  )
+}
+// First Function Sum
+function range() {
+  return 50 ;
+}
+export default App ;

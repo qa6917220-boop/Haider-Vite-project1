@@ -1,0 +1,74 @@
+function App() {
+  function greet(a,b,options) {
+    let result = 0;
+    if(options == "+") {
+      result = a + b;
+    } else if(options == "-") {
+      result = a - b;
+    } else if(options == "*") {
+      result = a * b;
+    } else if(options == "/") {
+      result = a / b;
+    } else if(options == "**") {
+      result = Math.pow(a, b);
+    }
+    return result;
+  }
+  return (
+    <>
+      <h1 style={styles.heading}>Welcome to My Calculator App</h1>
+      <input  id="A" type="number" placeholder="Enter first number" style={styles.input} />
+      <input id="B" type="number" placeholder="Enter second number" style={styles.input} />
+      <input id="Operation" type="text" placeholder="Enter the Operation (+, -, *, /,**)" style={styles.input} />
+      <button style={styles.button} onClick={() => {
+        const a = parseFloat(document.getElementById("A").value);
+        const b = parseFloat(document.getElementById("B").value);
+        const operation = document.getElementById("Operation").value;
+        document.getElementById("Result").innerText = "";
+        document.getElementById("Result").innerText = `Result: ${greet(a, b, operation)}`;
+      }}>Calculate</button>
+      <h2 id="Result" style={styles.result} >Result: </h2>
+    </>
+  );
+}
+const styles = {
+  container: {
+    width: "320px",
+    margin: "80px auto",
+    padding: "25px",
+    borderRadius: "12px",
+    backgroundColor: "#0d0d0e",
+    boxShadow: "0 10px 25px rgba(61, 57, 57, 0.3)",
+    textAlign: "center",
+    color: "#fff",
+    fontFamily: "Arial, sans-serif",
+  },
+  heading: {
+    marginBottom: "20px",
+  },
+  input: {
+    width: "100%",
+    padding: "10px",
+    marginBottom: "12px",
+    borderRadius: "6px",
+    border: "none",
+    outline: "none",
+    fontSize: "16px",
+  },
+  button: {
+    width: "100%",
+    padding: "12px",
+    backgroundColor: "#3b3b3b",
+    border: "none",
+    color: "#fff",
+    borderRadius: "6px",
+    fontSize: "16px",
+    cursor: "pointer",
+    fontWeight: "bold",
+  },
+  result: {
+    marginTop: "18px",
+    color: "#17fd6b",
+  },
+};
+export default App;
